@@ -6,6 +6,8 @@ projet bonus
 https://liora.io/pygame-tout-savoir
 pour l'installation de la bibliotèque de pygame et sur son utilisation 
 
+https://my.numworks.com/python/marius-layan/pong
+
 https://labex.io/fr/tutorials/python-classic-pong-game-using-python-and-pygame-298856
 
 https://silanus.fr/nsi/premiere/pong/pong.html
@@ -38,3 +40,5 @@ Mode 4 joueurs : Terrain carré avec une raquette par côté, dernier survivant 
 Powerups : Items aléatoires (vitesse, taille de raquette, multi-balles)
 Système de score : Sauvegarde du meilleur score
 
+# LES COULEURS 
+j'ai chercher les couleurs avec l'ia 
