@@ -2,62 +2,73 @@
 import pygame
 import sys
 import subprocess
+from pathlib import Path
 
 # l'espace du jeu 
-# configurorns la fenetrre du jeu 
-WIDTH = 600
-HEIGHT = 400
+# configurorns la fenetrre du jeu
+BASE_DIR = Path(__file__).resolve().parent
+ 
+WIDTH = 900
+HEIGHT = 600
 ecran = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 
 # les couleurs utiliser et le background
-background = pygame.image.load("/assets/dodo.png")
+background = pygame.image.load("assets/dodo.jpg")
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 
 BLANC = (255, 255, 255)
 BLEU_CIEL = (   0, 80, 200, 100)
+CIEL = (0, 120, 255, 160)
 NOIR = (0,0,0,)
 
 # police a utiliser
+pygame.font.init()
 try:
     TITRE = pygame.font.Font("/assets/pixels.ttf", 72)
-    BUTTON = pygame.font.Font("/assets/pixels.ttf", 36)
+    BUTTON = pygame.font.Font("/assets/pixels.ttf", 26)
 
-except:
+except (FileNotFoundError, OSError):
     TITRE = pygame.font.SysFont(None, 72)
-    BUTTON = pygame.font.SysFont(None, 36)
+    BUTTON = pygame.font.SysFont(None, 26)
 
 class Button:
-    def __init__(self,text,center_y,action):
+    def __init__(self,text,center_y,action, width = 250, height = 60):
         self.text = text
         self.action = action
         self.center_y = center_y
-        self.rect = pygame.Rect((0,0,self.widht,self.height))
+        self.width = width
+        self.height = height
+        self.rect = pygame.Rect((0,0,self.width, self.height))
         self.rect.center = (WIDTH//2,center_y)
 
     def draw(self, win, mouse_pos):
         is_hover = self.rect.collidepoint(mouse_pos)
-        color = BLEU_CIEL
-        Button_surface = pygame.Surface((self.widht,self.height), pygame.SRCALPHA)
-        pygame.draw.rect(Button_surface, color, (0,0,self.widht, self.height), border_radius=14)
+        color = BLEU_CIEL if is_hover else CIEL
+        
+        Button_surface = pygame.Surface((self.width,self.height), pygame.SRCALPHA)
+        pygame.draw.rect(Button_surface, color, (0,0,self.width, self.height), border_radius=14)
         win.blit(Button_surface, self.rect)
 
-        text_surf = BUTTON.render(self.text, True, BLANC)
-        text_rect = text_surf.get_rect(center=self.rect.center)
+        #ombre noir
+        surf = BUTTON.render(self.text, True, NOIR)
+        rect_y = surf.get_rect(center=self.rect.center)
+        win.blit(surf, (rect_y.x + 2, rect_y.y + 2))
 
-        text_surf = BUTTON.render(self.text, True, NOIR)
-        win.blit(NOIR,(self.text_rect.x+2, text_rect.y+2))
-        win.blit(text_surf, text_rect)
+        #texte blanc
+        surf = BUTTON.render(self.text, True, BLANC)
+        rect_y = surf.get_rect(center=self.rect.center)
+        win.blit(surf, rect_y)
 
     def is_clicked(self, mouse_pos, mouse_pressed):
         return self.rect.collidepoint(mouse_pos) and mouse_pressed[0]
 
 # liste des boutons qu'on va utiliser
 buttons = [
-    Button("Nouvelle Partie", 350, "new"),
-    Button("Charger une Partie", 400, "load"),
-    Button("Options", 480, "options"),
-    Button("Quitter", 500, "quit")
+    Button("Nouvelle Partie", 280, "new"),
+    Button("Charger une Partie", 345, "load"),
+    Button("Options", 410, "options"),
+    Button("Quitter", 480, "quit")
 ]
 
 running = True
@@ -69,8 +80,8 @@ while running:
     mouse_pos = pygame.mouse.get_pos()
     mouse_pressed = pygame.mouse.get_pressed()
 
-    title = TITRE.render("jeu pong", True, BLANC)
-    noir = TITRE.render("jeu pong", True, NOIR)
+    title = TITRE.render("LE JEU PONG ~by Sara~", True, BLANC)
+    noir = TITRE.render("LE JEU PONG ~by Sara~", True, NOIR)
     ecran.blit(noir, (WIDTH//2 - title.get_width()//2 + 3, 103))
     ecran.blit(title, (WIDTH//2 - title.get_width()//2, 100))
 
