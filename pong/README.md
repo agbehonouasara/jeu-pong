@@ -16,6 +16,9 @@ https://silanus.fr/nsi/premiere/pong/pong.html
 
 https://www.johan-segura.fr/mathsoup.xyz/content/Informatique/Python/pong.html
 
+https://openclassrooms.com/forum/sujet/pygame-pong-gestion-2-palettes
+
+
 # utilisation de l'ia pour gerer la bibliotèque 
 je ne suis pas un génie non plus donc je ne fais pas de la magie pour gerer une bibliotèque que je ne connait pas merci bien 
 
