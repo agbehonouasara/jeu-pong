@@ -1,9 +1,10 @@
 import pygame
 import sys
-from parametres import raq1, COULEUR_FOND, raq2, fenetre, police, BLANC, touches, balle, RAQ1_VITESSE, RAQ2_VITESSE, RAQ_1, RAQ_2, RAQ_COLOR, HEIGHT, WIDTH
+from parametres import raq1,SCORE_MAX, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH
 def run():
     clock = pygame.time.Clock()
-    RAQ1_VITESSE, RAQ2_VITESSE = 7, 7
+    vitesse = 2
+    vx, vy = vitesse, vitesse
     score1, score2 = 0, 0
     print ("run démarre")
     while True:
@@ -11,44 +12,65 @@ def run():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-
-        if touches[pygame.K_w] and raq1.top > 0:
-            raq1.y -= 10
-        if touches[pygame.K_s] and raq1.bottom < HEIGHT:
-            raq1.y += 10
+        touches =  pygame.key.get_pressed()
+        if touches[pygame.K_s] and raq1.top > 0:
+            raq1.y -= 5
+        if touches[pygame.K_w] and raq1.bottom < HEIGHT:
+            raq1.y += 5
         if touches[pygame.K_UP] and raq2.top > 0:
-            raq2.y -= 10
+            raq2.y -= 5
         if touches[pygame.K_DOWN] and raq2.bottom < HEIGHT:
-            raq2.y += 10
+            raq2.y += 5
+
+        balle.x += vx
+        balle.y += vy
 
         if balle.top <= 0 or balle.bottom >= HEIGHT:
-            RAQ2_VITESSE = -RAQ2_VITESSE
+            vy = -vy
 
         # Collision des balles avec las raquettes
         if balle.colliderect(raq1) or balle.colliderect(raq2):
-            RAQ1_VITESSE = -RAQ1_VITESSE
+            vx = -vx
 
         #si la balle sort alors un point est ajouter a l'adversaie 
         if balle.left <= 0:
             score2 += 1
-            balle = pygame.Rect(WIDTH // 2 - 15, HEIGHT // 2 - 15, 30, 30)
-            RAQ1_VITESSE = 7
+            vitesse = min (vitesse + 1, 15)
+            balle.center = (WIDTH // 2, HEIGHT // 2)
+            vx = vitesse
+            vy = vitesse
 
-        if balle.right <= WIDTH:
+        if score1 >= SCORE_MAX or score2 >= SCORE_MAX:
+            gagnant = "Joueur 1" if score1 >= SCORE_MAX else "Joueur 2"
+            fenetre.fill(COULEUR_FOND)
+            message = police.render(gagnant + " a gagné !", True, RAQ_COLOR)
+            fenetre.blit(message, message.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
+            pygame.display.flip()
+            pygame.time.delay(3000)
+            return 
+        
+        if balle.right >= WIDTH:
             score1 += 1
-            balle = pygame.Rect(WIDTH // 2 - 15, HEIGHT // 2 - 15, 30, 30)
-            RAQ2_VITESSE = 7
+            vitesse = min (vitesse + 1, 15)
+
+            balle.center = (WIDTH // 2, HEIGHT // 2)
+            vx  = -vitesse
+            vy= vitesse
 
          #ecran   
         fenetre.fill((COULEUR_FOND))
-        pygame.draw.rect(fenetre, BLANC, balle)
-        pygame.draw.rect(fenetre, BLANC, balle)
+        pygame.draw.rect(fenetre, RAQ_COLOR, raq1)
+        pygame.draw.rect(fenetre, RAQ_COLOR, raq2)
+        pygame.draw.rect(fenetre, RAQ_COLOR, balle)
+
 
         # AFFICHER LES SCORE
-        texte1 = police.render(str(score1), True, BLANC)
-        texte2 = police.render(str(score2), True, BLANC)
-        fenetre.blit(texte1, (WIDTH // 4, 20))
-        fenetre.blit(texte2, (3 * WIDTH // 4 - 20, 20))
+        texte1 = police.render(f"Joueur 1 : {score1}", True, BLANC)
+        texte2 = police.render(f"Joueur 2 : {score2}", True, BLANC)
+        fenetre.blit(texte1, (30, 20))
+        fenetre.blit(texte2, (WIDTH - texte2.get_width() - 30, 20))
+
+
 # raffirchement de l'écran et limite de vitesse de rafraichissement
-    pygame.display.flip()
-    Clock.tick(50)
+        pygame.display.flip()
+        clock.tick(50)

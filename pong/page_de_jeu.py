@@ -2,6 +2,7 @@
 import pygame
 import sys
 from pathlib import Path
+from parametres import fenetre as ecran
 
 # l'espace du jeu 
 # configurorns la fenetrre du jeu
@@ -24,12 +25,12 @@ NOIR = (0,0,0,)
 # police a utiliser
 pygame.font.init()
 try:
-    TITRE = pygame.font.Font("assets/pixels.ttf", 72)
-    BUTTON = pygame.font.Font("assets/pixels.ttf", 26)
+    TITRE = pygame.font.Font("assets/pixels.ttf", 42)
+    BUTTON = pygame.font.Font("assets/pixels.ttf", 16)
 
 except (FileNotFoundError, OSError):
-    TITRE = pygame.font.SysFont(None, 72)
-    BUTTON = pygame.font.SysFont(None, 26)
+    TITRE = pygame.font.SysFont(None, 42)
+    BUTTON = pygame.font.SysFont(None, 16)
 
 class Button:
     def __init__(self,text,center_y,action, width = 250, height = 60):
@@ -89,11 +90,15 @@ def  run():
             btn.draw(ecran, mouse_pos)
             if btn.is_clicked(mouse_pos, mouse_pressed):
                 pygame.time.delay(200)
-            if btn.action == "new":
-                print("Nouvelle Partie")
-                return True      # on rend la main à pong_game.py
-            elif btn.action == "quit":
-                return False
+                if btn.action == "new":
+                    print("Nouvelle Partie")
+                    return True
+                elif btn.action == "load":
+                    print("Charger la partie")
+                elif btn.action == "options":
+                    print("Options")      # on rend la main à pong_game.py
+                elif btn.action == "quit":
+                    return False
            
             # if btn.action == "new":
             #     print("Nouvelle Partie")
@@ -107,11 +112,9 @@ def  run():
             # elif btn.action == "quit":
             #     running = False
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
 
-    pygame.display.flip()
-# pygame.quit()
-# print("C'est la fermeture du business donnez moi de l'argent pour la suite ")
-
+        pygame.display.flip()
+    
