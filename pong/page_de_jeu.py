@@ -1,7 +1,6 @@
 # page d'acceuil c'est pour le fun
 import pygame
 import sys
-import subprocess
 from pathlib import Path
 
 # l'espace du jeu 
@@ -25,8 +24,8 @@ NOIR = (0,0,0,)
 # police a utiliser
 pygame.font.init()
 try:
-    TITRE = pygame.font.Font("/assets/pixels.ttf", 72)
-    BUTTON = pygame.font.Font("/assets/pixels.ttf", 26)
+    TITRE = pygame.font.Font("assets/pixels.ttf", 72)
+    BUTTON = pygame.font.Font("assets/pixels.ttf", 26)
 
 except (FileNotFoundError, OSError):
     TITRE = pygame.font.SysFont(None, 72)
@@ -71,47 +70,48 @@ buttons = [
     Button("Quitter", 480, "quit")
 ]
 
-running = True
-clock = pygame.time.Clock()
-while running:
-    clock.tick(60)
-    ecran.blit(background, (0,0))
+def  run():
+    running = True
+    clock = pygame.time.Clock()
+    while running:
+        clock.tick(60)
+        ecran.blit(background, (0,0))
 
-    mouse_pos = pygame.mouse.get_pos()
-    mouse_pressed = pygame.mouse.get_pressed()
+        mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()
 
-    title = TITRE.render("LE JEU PONG ~by Sara~", True, BLANC)
-    noir = TITRE.render("LE JEU PONG ~by Sara~", True, NOIR)
-    ecran.blit(noir, (WIDTH//2 - title.get_width()//2 + 3, 103))
-    ecran.blit(title, (WIDTH//2 - title.get_width()//2, 100))
-
-
-    def run(ecran):
-        if btn.action == "new":
-            return True      # on rend la main à pong_game.py
-        elif btn.action == "quit":
-            return False
-    for btn in buttons:
-        btn.draw(ecran, mouse_pos)
-        if btn.is_clicked(mouse_pos, mouse_pressed):
-            pygame.time.delay(200)
+        title = TITRE.render("LE JEU PONG ~by Sara~", True, BLANC)
+        noir = TITRE.render("LE JEU PONG ~by Sara~", True, NOIR)
+        ecran.blit(noir, (WIDTH//2 - title.get_width()//2 + 3, 103))
+        ecran.blit(title, (WIDTH//2 - title.get_width()//2, 100))
+        
+        for btn in buttons:
+            btn.draw(ecran, mouse_pos)
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                pygame.time.delay(200)
             if btn.action == "new":
                 print("Nouvelle Partie")
-                pygame.quit()
-                subprocess.run(['python', "pong_game.py"])
-                sys.exit()
-            elif btn.action == "load":
-                print("Charger la partie")
-            elif btn.action == "options":
-                print("Options")
+                return True      # on rend la main à pong_game.py
             elif btn.action == "quit":
-                running = False
+                return False
+           
+            # if btn.action == "new":
+            #     print("Nouvelle Partie")
+            #     pygame.quit()
+            #     subprocess.run(['python', "pong_game.py"])
+            #     sys.exit()
+            # elif btn.action == "load":
+            #     print("Charger la partie")
+            # elif btn.action == "options":
+            #     print("Options")
+            # elif btn.action == "quit":
+            #     running = False
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
     pygame.display.flip()
-pygame.quit()
-print("C'est la fermeture du business donnez moi de l'argent pour la suite ")
+# pygame.quit()
+# print("C'est la fermeture du business donnez moi de l'argent pour la suite ")
 

@@ -9,7 +9,7 @@ import pygame
 def main():
     pygame.init() 
     ecran = pygame.display.set_mode((parametres.WIDTH, parametres.HEIGHT))
-    if page_de_jeu():
+    if page_de_jeu.run():
         jeu.run()
     pygame.quit()
 

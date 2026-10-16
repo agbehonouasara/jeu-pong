@@ -25,12 +25,12 @@ fenetre = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 horloge = pygame.time.Clock()
 
-#score de base
-score1 = 0
-score2 = 0
+# #score de base
+# score1 = 0
+# score2 = 0
 
-balle.x += RAQ1_VITESSE
-balle.y += RAQ2_VITESSE
+# balle.x += RAQ1_VITESSE
+# balle.y += RAQ2_VITESSE
 
 police = pygame.font.Font(None, 62)
 

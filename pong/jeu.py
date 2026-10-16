@@ -1,6 +1,6 @@
 import pygame
 import sys
-from parametres import raq1, raq2, fenetre, police, BLANC, touches, balle, RAQ1_VITESSE, RAQ2_VITESSE, RAQ_1, RAQ_2, RAQ_COLOR, HEIGHT, WIDTH
+from parametres import raq1, COULEUR_FOND, raq2, fenetre, police, BLANC, touches, balle, RAQ1_VITESSE, RAQ2_VITESSE, RAQ_1, RAQ_2, RAQ_COLOR, HEIGHT, WIDTH
 def run():
     clock = pygame.time.Clock()
     RAQ1_VITESSE, RAQ2_VITESSE = 7, 7
@@ -40,7 +40,7 @@ def run():
             RAQ2_VITESSE = 7
 
          #ecran   
-        fenetre.fill((0, 0, 0))
+        fenetre.fill((COULEUR_FOND))
         pygame.draw.rect(fenetre, BLANC, balle)
         pygame.draw.rect(fenetre, BLANC, balle)
 
