@@ -1,7 +1,8 @@
 import pygame
+pygame.init()
 # configurons l'espace de jeu 
-WIDTH = 600
-HEIGHT = 400
+WIDTH = 900
+HEIGHT = 600
 FPS = 60
 # définition des couleurs de l'interface
 BLANC = (255, 255, 255)
@@ -11,14 +12,28 @@ COULEUR_FOND = (255, 209, 220)
   #les plateaux
 RAQ_1 = 10
 RAQ_2 = 60
-RAQ_VITESSE = 5
+RAQ1_VITESSE = 7
+RAQ2_VITESSE = 7
 RAQ_COLOR =  (101, 67, 33) 
 
-raq1 = pygame.Rect(0, HEIGHT / 2 - RAQ_2 / 2, RAQ_1, RAQ_2)
-raq2 = pygame.Rect(
- WIDTH - RAQ_1, HEIGHT / 2 - RAQ_2 / 2, RAQ_1, RAQ_2
-)
+#initialisation des tablette
+raq1 = pygame.Rect(50, HEIGHT / 2 - RAQ_2 / 2, RAQ_1, RAQ_2)
+raq2 = pygame.Rect(WIDTH - RAQ_1, HEIGHT / 2 - RAQ_2 / 2, RAQ_1, RAQ_2)
+balle = pygame.Rect(WIDTH // 2 - 15, HEIGHT // 2 - 15, 30, 30)
 # configurorns la fenetrre du jeu 
-ecran = pygame.display.set_mode((WIDTH, HEIGHT))
+fenetre = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 horloge = pygame.time.Clock()
+
+#score de base
+score1 = 0
+score2 = 0
+
+balle.x += RAQ1_VITESSE
+balle.y += RAQ2_VITESSE
+
+police = pygame.font.Font(None, 62)
+
+#mouvement de la raquettes
+touches =  pygame.key.get_pressed()
+

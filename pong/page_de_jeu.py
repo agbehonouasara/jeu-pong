@@ -85,6 +85,12 @@ while running:
     ecran.blit(noir, (WIDTH//2 - title.get_width()//2 + 3, 103))
     ecran.blit(title, (WIDTH//2 - title.get_width()//2, 100))
 
+
+    def run(ecran):
+        if btn.action == "new":
+            return True      # on rend la main à pong_game.py
+        elif btn.action == "quit":
+            return False
     for btn in buttons:
         btn.draw(ecran, mouse_pos)
         if btn.is_clicked(mouse_pos, mouse_pressed):
