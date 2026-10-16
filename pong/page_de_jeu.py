@@ -1,6 +1,6 @@
 # page d'acceuil c'est pour le fun
 import pygame
-import sys
+# import sys
 from pathlib import Path
 from parametres import fenetre as ecran
 

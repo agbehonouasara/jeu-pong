@@ -12,8 +12,8 @@ COULEUR_FOND = (255, 209, 220)
   #les plateaux
 RAQ_1 = 10
 RAQ_2 = 60
-RAQ1_VITESSE = 7
-RAQ2_VITESSE = 7
+# RAQ1_VITESSE = 7
+# RAQ2_VITESSE = 7
 RAQ_COLOR =  (101, 67, 33) 
 
 #initialisation des tablette
@@ -24,7 +24,7 @@ balle = pygame.Rect(WIDTH // 2 - 15, HEIGHT // 2 - 15, 30, 30)
 fenetre = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 horloge = pygame.time.Clock()
-SCORE_MAX = 5
+SCORE_MAX = 7
 # #score de base
 # score1 = 0
 # score2 = 0

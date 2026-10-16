@@ -3,7 +3,7 @@ import sys
 from parametres import raq1,SCORE_MAX, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH
 def run():
     clock = pygame.time.Clock()
-    vitesse = 2
+    vitesse = 4
     vx, vy = vitesse, vitesse
     score1, score2 = 0, 0
     print ("run démarre")
@@ -29,16 +29,21 @@ def run():
             vy = -vy
 
         # Collision des balles avec las raquettes
-        if balle.colliderect(raq1) or balle.colliderect(raq2):
-            vx = -vx
+        if balle.colliderect(raq1):
+            vitesse = min(vitesse + 1, 15)
+            balle.left = raq1.right
+            vx = vitesse
+            vy = vitesse if vy > 0 else -vitesse
+        if balle.colliderect(raq2):
+            balle.right = raq2.left
+            vx = -vitesse
 
         #si la balle sort alors un point est ajouter a l'adversaie 
         if balle.left <= 0:
             score2 += 1
-            vitesse = min (vitesse + 1, 15)
             balle.center = (WIDTH // 2, HEIGHT // 2)
-            vx = vitesse
-            vy = vitesse
+            vx = 3.5
+            vy = 3.5
 
         if score1 >= SCORE_MAX or score2 >= SCORE_MAX:
             gagnant = "Joueur 1" if score1 >= SCORE_MAX else "Joueur 2"
@@ -51,8 +56,6 @@ def run():
         
         if balle.right >= WIDTH:
             score1 += 1
-            vitesse = min (vitesse + 1, 15)
-
             balle.center = (WIDTH // 2, HEIGHT // 2)
             vx  = -vitesse
             vy= vitesse
