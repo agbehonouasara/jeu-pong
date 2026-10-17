@@ -36,4 +36,11 @@ police = pygame.font.Font(None, 62)
 
 #mouvement de la raquettes
 touches =  pygame.key.get_pressed()
+# oprtions du jeu
+MODES = {
+    "Facile":    {"vitesse": 4, "vmax": 10, "score_max": 5},
+    "Normal":    {"vitesse": 6, "vmax": 15, "score_max": 8},
+    "Difficile": {"vitesse": 9, "vmax": 20, "score_max": 15},
+}
+reglages = {"mode": "Normal"}
 

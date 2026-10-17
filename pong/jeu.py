@@ -1,6 +1,42 @@
 import pygame
 import sys
-from parametres import raq1,SCORE_MAX, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH
+from parametres import raq1,SCORE_MAX, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH, MODES, reglages
+
+#la partie option 
+def options():
+    from page_de_jeu import Button, TITRE, BUTTON, background, NOIR   # import local
+    ecran = fenetre
+    clock = pygame.time.Clock()
+    boutons = [Button(nom, 250 + i * 75, nom) for i, nom in enumerate(MODES)]
+    boutons.append(Button("Retour", 250 + len(MODES) * 75, "retour"))
+
+    while True:
+        clock.tick(60)
+        mouse_pos = pygame.mouse.get_pos()
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return False
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                for btn in boutons:
+                    if btn.rect.collidepoint(event.pos):
+                        if btn.action != "retour":
+                            reglages["mode"] = btn.action
+                        return True      # retour à l'accueil
+
+        ecran.blit(background, (0, 0))
+        titre = TITRE.render("CHOISIS UN MODE", True, BLANC)
+        ombre = TITRE.render("CHOISIS UN MODE", True, NOIR)
+        ecran.blit(ombre, (WIDTH // 2 - titre.get_width() // 2 + 3, 103))
+        ecran.blit(titre, (WIDTH // 2 - titre.get_width() // 2, 100))
+
+        actuel = BUTTON.render("Mode actuel : " + reglages["mode"], True, BLANC)
+        ecran.blit(actuel, (WIDTH // 2 - actuel.get_width() // 2, 190))
+
+        for btn in boutons:
+            btn.draw(ecran, mouse_pos)
+        pygame.display.flip()
+
 def run():
     clock = pygame.time.Clock()
     vitesse = 4
@@ -64,7 +100,7 @@ def run():
         fenetre.fill((COULEUR_FOND))
         pygame.draw.rect(fenetre, RAQ_COLOR, raq1)
         pygame.draw.rect(fenetre, RAQ_COLOR, raq2)
-        pygame.draw.rect(fenetre, RAQ_COLOR, balle)
+        pygame.draw.circle(fenetre, RAQ_COLOR, balle.center, balle.width // 2)
 
 
         # AFFICHER LES SCORE

@@ -1,6 +1,6 @@
 # page d'acceuil c'est pour le fun
 import pygame
-# import sys
+import sys
 from pathlib import Path
 from parametres import fenetre as ecran
 
@@ -14,7 +14,7 @@ ecran = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 
 # les couleurs utiliser et le background
-background = pygame.image.load("assets/dodo.jpg")
+background = pygame.image.load(BASE_DIR / "assets" / "dodo.jpg")
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 
 BLANC = (255, 255, 255)
@@ -65,8 +65,8 @@ class Button:
 
 # liste des boutons qu'on va utiliser
 buttons = [
-    Button("Nouvelle Partie", 280, "new"),
-    Button("Charger une Partie", 345, "load"),
+    Button("Nouvelle Partie", 320, "new"),
+    # Button("Charger une Partie", 345, "load"),
     Button("Options", 410, "options"),
     Button("Quitter", 480, "quit")
 ]
@@ -93,9 +93,12 @@ def  run():
                 if btn.action == "new":
                     print("Nouvelle Partie")
                     return True
-                elif btn.action == "load":
-                    print("Charger la partie")
+                # elif btn.action == "load":
+                #     print("Charger la partie")
                 elif btn.action == "options":
+                    import jeu
+                    if not jeu.options():
+                        return False
                     print("Options")      # on rend la main à pong_game.py
                 elif btn.action == "quit":
                     return False
