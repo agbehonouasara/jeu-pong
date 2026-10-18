@@ -24,7 +24,7 @@ balle = pygame.Rect(WIDTH // 2 - 15, HEIGHT // 2 - 15, 30, 30)
 fenetre = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Jeu de SARA  aka la star ")
 horloge = pygame.time.Clock()
-SCORE_MAX = 7
+# SCORE_MAX = 7
 # #score de base
 # score1 = 0
 # score2 = 0
@@ -35,12 +35,12 @@ SCORE_MAX = 7
 police = pygame.font.Font(None, 62)
 
 #mouvement de la raquettes
-touches =  pygame.key.get_pressed()
+# touches =  pygame.key.get_pressed()
 # oprtions du jeu
 MODES = {
-    "Facile":    {"vitesse": 4, "vmax": 10, "score_max": 5},
-    "Normal":    {"vitesse": 6, "vmax": 15, "score_max": 8},
-    "Difficile": {"vitesse": 9, "vmax": 20, "score_max": 15},
+    "Facile":    {"vitesse": 4, "vmax": 8, "score_max": 5},
+    "Normal":    {"vitesse": 5, "vmax": 15, "score_max": 8},
+    "Difficile": {"vitesse": 6, "vmax": 20, "score_max": 15},
 }
 reglages = {"mode": "Normal"}
 

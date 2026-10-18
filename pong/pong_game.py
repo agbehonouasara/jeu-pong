@@ -11,10 +11,10 @@ def main():
 
     # ecran = pygame.display.set_mode((parametres.WIDTH, parametres.HEIGHT))
     # print("accueil démarre")
-        resultat = page_de_jeu.run()
+        # resultat = page_de_jeu.run()
     # print("accueil terminé, résultat :", resultat)
-        if resultat:
-            jeu.run()
+        # if resultat:
+        jeu.run()
     pygame.quit()
 
 if __name__ == "__main__":

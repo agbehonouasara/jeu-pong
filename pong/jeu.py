@@ -1,6 +1,6 @@
 import pygame
 import sys
-from parametres import raq1,SCORE_MAX, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH, MODES, reglages
+from parametres import raq1, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH, MODES, reglages
 
 #la partie option 
 def options():
@@ -20,9 +20,18 @@ def options():
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 for btn in boutons:
                     if btn.rect.collidepoint(event.pos):
-                        if btn.action != "retour":
-                            reglages["mode"] = btn.action
-                        return True      # retour à l'accueil
+                        if btn.action == "retour":
+                            return True
+                        reglages["mode"] = btn.action
+                        for n in (3, 2, 1):
+                            ecran.blit(background, (0, 0))
+                            texte = TITRE.render(f"Demarrage dans {n}", True, BLANC)
+                            ecran.blit(texte, texte.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
+                            pygame.display.flip()
+                            pygame.time.delay(1000)
+                        run()
+                        return True
+                             # retour à l'accueil
 
         ecran.blit(background, (0, 0))
         titre = TITRE.render("CHOISIS UN MODE", True, BLANC)
@@ -38,11 +47,17 @@ def options():
         pygame.display.flip()
 
 def run():
+    print("jeu.run démarre, mode :", reglages["mode"])
     clock = pygame.time.Clock()
-    vitesse = 4
+    config = MODES[reglages["mode"]]
+    vitesse_depart, vitesse_max = config["vitesse"], config["vmax"]
+    score_max = config["score_max"]
+    vitesse = vitesse_depart
     vx, vy = vitesse, vitesse
     score1, score2 = 0, 0
-    print ("run démarre")
+    raq1.centery = HEIGHT // 2
+    raq2.centery = HEIGHT // 2
+    balle.center = (WIDTH // 2, HEIGHT // 2)
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -66,7 +81,7 @@ def run():
 
         # Collision des balles avec las raquettes
         if balle.colliderect(raq1):
-            vitesse = min(vitesse + 1, 15)
+            vitesse = min(vitesse + 1, vitesse_max)
             balle.left = raq1.right
             vx = vitesse
             vy = vitesse if vy > 0 else -vitesse
@@ -78,24 +93,27 @@ def run():
         if balle.left <= 0:
             score2 += 1
             balle.center = (WIDTH // 2, HEIGHT // 2)
-            vx = 3.5
-            vy = 3.5
+            vitesse = vitesse_depart
+            vx = vitesse
+            vy = vitesse
 
-        if score1 >= SCORE_MAX or score2 >= SCORE_MAX:
-            gagnant = "Joueur 1" if score1 >= SCORE_MAX else "Joueur 2"
+       
+        
+        if balle.right >= WIDTH:
+            score1 += 1
+            balle.center = (WIDTH // 2, HEIGHT // 2)
+            vitesse = vitesse_depart
+            vx  = -vitesse
+            vy= vitesse
+
+        if score1 >= score_max or score2 >= score_max:
+            gagnant = "Joueur 1" if score1 >= score_max else "Joueur 2"
             fenetre.fill(COULEUR_FOND)
             message = police.render(gagnant + " a gagné !", True, RAQ_COLOR)
             fenetre.blit(message, message.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
             pygame.display.flip()
             pygame.time.delay(3000)
             return 
-        
-        if balle.right >= WIDTH:
-            score1 += 1
-            balle.center = (WIDTH // 2, HEIGHT // 2)
-            vx  = -vitesse
-            vy= vitesse
-
          #ecran   
         fenetre.fill((COULEUR_FOND))
         pygame.draw.rect(fenetre, RAQ_COLOR, raq1)

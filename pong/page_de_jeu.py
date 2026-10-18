@@ -1,6 +1,5 @@
 # page d'acceuil c'est pour le fun
 import pygame
-import sys
 from pathlib import Path
 from parametres import fenetre as ecran
 
@@ -99,6 +98,8 @@ def  run():
                     import jeu
                     if not jeu.options():
                         return False
+                    while pygame.mouse.get_pressed()[0]:
+                        pygame.event.pump()
                     print("Options")      # on rend la main à pong_game.py
                 elif btn.action == "quit":
                     return False
