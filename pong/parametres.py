@@ -1,3 +1,4 @@
+from pathlib import Path
 import pygame
 pygame.init()
 # configurons l'espace de jeu 
@@ -6,9 +7,12 @@ HEIGHT = 600
 FPS = 60
 # définition des couleurs de l'interface
 BLANC = (255, 255, 255)
-BLEU = (0, 0, 255)
-ORANGE = (255, 165, 0)
-COULEUR_FOND = (255, 209, 220)
+# BLEU = (0, 0, 255)
+# ORANGE = (255, 165, 0)
+BASE_DIR = Path(__file__).resolve().parent
+
+COULEUR_FOND = pygame.image.load(BASE_DIR / "assets" / "fond.jpg")
+COULEUR_FOND = pygame.transform.scale(COULEUR_FOND, (WIDTH, HEIGHT))
   #les plateaux
 RAQ_1 = 10
 RAQ_2 = 60

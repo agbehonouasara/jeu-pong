@@ -64,7 +64,7 @@ class Button:
 
 # liste des boutons qu'on va utiliser
 buttons = [
-    Button("Nouvelle Partie", 320, "new"),
+    Button("Nouvelle Partie", 335, "new"),
     # Button("Charger une Partie", 345, "load"),
     Button("Options", 410, "options"),
     Button("Quitter", 480, "quit")

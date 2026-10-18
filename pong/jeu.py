@@ -1,7 +1,7 @@
 import pygame
 import sys
 from parametres import raq1, COULEUR_FOND, raq2, fenetre, police, BLANC,  balle,  RAQ_COLOR, HEIGHT, WIDTH, MODES, reglages
-
+from pathlib import Path
 #la partie option 
 def options():
     from page_de_jeu import Button, TITRE, BUTTON, background, NOIR   # import local
@@ -23,6 +23,7 @@ def options():
                         if btn.action == "retour":
                             return True
                         reglages["mode"] = btn.action
+                        
                         for n in (3, 2, 1):
                             ecran.blit(background, (0, 0))
                             texte = TITRE.render(f"Demarrage dans {n}", True, BLANC)
@@ -30,8 +31,7 @@ def options():
                             pygame.display.flip()
                             pygame.time.delay(1000)
                         run()
-                        return True
-                             # retour à l'accueil
+                        return True     # retour à l'accueil
 
         ecran.blit(background, (0, 0))
         titre = TITRE.render("CHOISIS UN MODE", True, BLANC)
@@ -58,6 +58,11 @@ def run():
     raq1.centery = HEIGHT // 2
     raq2.centery = HEIGHT // 2
     balle.center = (WIDTH // 2, HEIGHT // 2)
+    BASE_DIR = Path(__file__).resolve().parent
+
+    fond = pygame.image.load(BASE_DIR / "assets" / "fond.jpg")
+    fond = pygame.transform.scale(fond, (WIDTH, HEIGHT))
+  #les plateaux
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -108,14 +113,14 @@ def run():
 
         if score1 >= score_max or score2 >= score_max:
             gagnant = "Joueur 1" if score1 >= score_max else "Joueur 2"
-            fenetre.fill(COULEUR_FOND)
+            fenetre.blit(fond, (0, 0))
             message = police.render(gagnant + " a gagné !", True, RAQ_COLOR)
             fenetre.blit(message, message.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
             pygame.display.flip()
             pygame.time.delay(3000)
             return 
          #ecran   
-        fenetre.fill((COULEUR_FOND))
+        fenetre.blit(fond, (0, 0))
         pygame.draw.rect(fenetre, RAQ_COLOR, raq1)
         pygame.draw.rect(fenetre, RAQ_COLOR, raq2)
         pygame.draw.circle(fenetre, RAQ_COLOR, balle.center, balle.width // 2)
