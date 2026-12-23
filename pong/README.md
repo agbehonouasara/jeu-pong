@@ -1,6 +1,29 @@
 # jeu-pong
 projet bonus
 
+## Lancer le jeu sous Windows
+
+Ouvre PowerShell dans le dossier `jeu-pong`, qui contient le dossier `pong`.
+
+### Première installation
+
+Si l’environnement `.venv` est déjà configuré, passe directement au lancement.
+Sinon, installe Python (version testée 3.14.3), puis exécute ces commandes dans l’ordre.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pygame-ce==2.5.8
+```
+
+### Démarrer le jeu
+
+Depuis le dossier `jeu-pong`, entre dans `pong` pour que le jeu trouve sa police de caractères, puis lance le jeu.
+
+```powershell
+Set-Location .\pong
+..\.venv\Scripts\python.exe .\pong_game.py
+```
+
 # les docs utiliser 
 
 https://liora.io/pygame-tout-savoir
@@ -17,6 +40,8 @@ https://silanus.fr/nsi/premiere/pong/pong.html
 https://www.johan-segura.fr/mathsoup.xyz/content/Informatique/Python/pong.html
 
 https://openclassrooms.com/forum/sujet/pygame-pong-gestion-2-palettes
+
+https://www.youtube.com/watch?v=iJ7DDqaGbG4
 
 
 # utilisation de l'ia pour gerer la bibliotèque 
